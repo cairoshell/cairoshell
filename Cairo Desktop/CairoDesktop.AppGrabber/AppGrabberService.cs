@@ -25,6 +25,8 @@ namespace CairoDesktop.AppGrabber
 
         public static AppGrabberUI uiInstance;
 
+        private static readonly object storeAppFetchLock = new object();
+
         private static readonly string[] excludedNames = { "documentation", "help", "install", "more info", "read me", "read first", "readme", "remove", "setup", "what's new", "support", "on the web", "safe mode" };
 
         public static readonly string[] ExecutableExtensions = {
@@ -149,15 +151,19 @@ namespace CairoDesktop.AppGrabber
                 return storeApps;
             }
 
-            // Fetch all store apps
-            ManagedShell.UWPInterop.StoreAppHelper.AppList.FetchApps();
-
-            foreach (ManagedShell.UWPInterop.StoreApp app in ManagedShell.UWPInterop.StoreAppHelper.AppList)
+            // Because this is a singleton collection, add a lock in case multiple threads are calling at once
+            lock (storeAppFetchLock)
             {
-                ApplicationInfo ai = ApplicationInfo.FromStoreApp(app);
+                // Fetch all store apps
+                ManagedShell.UWPInterop.StoreAppHelper.AppList.FetchApps();
 
-                if (ai.Name != "")
-                    storeApps.Add(ai);
+                foreach (ManagedShell.UWPInterop.StoreApp app in ManagedShell.UWPInterop.StoreAppHelper.AppList)
+                {
+                    ApplicationInfo ai = ApplicationInfo.FromStoreApp(app);
+
+                    if (ai.Name != "")
+                        storeApps.Add(ai);
+                }
             }
 
             return storeApps;
