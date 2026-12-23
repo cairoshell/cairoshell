@@ -26,6 +26,7 @@ namespace CairoDesktop.Infrastructure.Services
         public event EventHandler<WindowManagerEventArgs> DwmChanged;
         public event EventHandler<WindowManagerEventArgs> ScreensChanged;
         public event EventHandler<EventArgs> TaskbarCreated;
+        public event EventHandler<EventArgs> WorkAreaChanged;
 
         public bool IsSettingDisplays
         {
@@ -92,8 +93,10 @@ namespace CairoDesktop.Infrastructure.Services
         {
             IsSettingDisplays = true;
 
-            DisplaySetup(WindowManagerEventReason.FirstRun);
             _taskbarCreatedMonitor = new TaskbarCreatedMonitor(this);
+            DisplaySetup(WindowManagerEventReason.FirstRun);
+            // Defer handling TaskbarCreated until after we have sent our own TaskbarCreated message
+            _taskbarCreatedMonitor.HandleTaskbarCreated = true;
 
             hasCompletedInitialDisplaySetup = true;
             IsSettingDisplays = false;
@@ -365,6 +368,8 @@ namespace CairoDesktop.Infrastructure.Services
             private readonly WindowManager _windowManagerRef;
             private static readonly int WM_TASKBARCREATEDMESSAGE = NativeMethods.RegisterWindowMessage("TaskbarCreated");
 
+            public bool HandleTaskbarCreated;
+
             public TaskbarCreatedMonitor(WindowManager windowManagerRef)
             {
                 _windowManagerRef = windowManagerRef;
@@ -373,7 +378,7 @@ namespace CairoDesktop.Infrastructure.Services
 
             protected override void WndProc(ref Message m)
             {
-                if (m.Msg == WM_TASKBARCREATEDMESSAGE)
+                if (m.Msg == WM_TASKBARCREATEDMESSAGE && HandleTaskbarCreated)
                 {
                     _windowManagerRef._app.Dispatch(() => {
                         try
@@ -385,6 +390,14 @@ namespace CairoDesktop.Infrastructure.Services
                         {
                             _windowManagerRef._logger.LogWarning($"Error handling TaskbarCreated message on TaskbarCreatedMonitor: {ex.Message}");
                         }
+                    });
+                }
+                else if (m.Msg == (int)NativeMethods.WM.SETTINGCHANGE &&
+                         m.WParam.ToInt32() == (int)NativeMethods.SPI.SETWORKAREA)
+                {
+                    _windowManagerRef._app.Dispatch(() =>
+                    {
+                        _windowManagerRef.WorkAreaChanged?.Invoke(this, EventArgs.Empty);
                     });
                 }
 

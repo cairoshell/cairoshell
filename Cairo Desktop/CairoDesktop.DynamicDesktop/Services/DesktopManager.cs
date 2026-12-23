@@ -88,6 +88,7 @@ namespace CairoDesktop.DynamicDesktop.Services
             _windowManager.DwmChanged += DwmChanged;
             _windowManager.ScreensChanged += ScreensChanged;
             _windowManager.TaskbarCreated += TaskbarCreated;
+            _windowManager.WorkAreaChanged += WorkAreaChanged;
         }
 
         public void Initialize()
@@ -128,7 +129,6 @@ namespace CairoDesktop.DynamicDesktop.Services
                 return;
 
             DesktopWindow = new Desktop(this, _cairoApplication, _shellManager.FullScreenHelper, _commandService, _settings);
-            DesktopWindow.WorkAreaChanged += WorkAreaChanged;
             DesktopWindow.Show();
         }
 
@@ -176,7 +176,6 @@ namespace CairoDesktop.DynamicDesktop.Services
             }
 
             DesktopWindow.grid.Children.Clear();
-            DesktopWindow.WorkAreaChanged -= WorkAreaChanged;
 
             DesktopWindow.AllowClose = true;
             DesktopWindow.Close();
@@ -325,7 +324,6 @@ namespace CairoDesktop.DynamicDesktop.Services
             // create native shell window; we must pass a native window's handle to SetShellWindow
             ShellWindow = new ShellWindow();
             ShellWindow.WallpaperChanged += WallpaperChanged;
-            ShellWindow.WorkAreaChanged += WorkAreaChanged;
 
             if (ShellWindow.IsShellWindow)
             {
@@ -340,7 +338,6 @@ namespace CairoDesktop.DynamicDesktop.Services
                 return;
 
             ShellWindow.WallpaperChanged -= WallpaperChanged;
-            ShellWindow.WorkAreaChanged -= WorkAreaChanged;
             ShellWindow?.Dispose();
             ShellWindow = null;
         }
@@ -618,6 +615,7 @@ namespace CairoDesktop.DynamicDesktop.Services
                 _windowManager.DwmChanged -= DwmChanged;
                 _windowManager.ScreensChanged -= ScreensChanged;
                 _windowManager.TaskbarCreated -= TaskbarCreated;
+                _windowManager.WorkAreaChanged -= WorkAreaChanged;
             }
 
             TeardownDesktop();

@@ -12,6 +12,8 @@ namespace CairoDesktop.Infrastructure.ObjectModel
 
         event EventHandler<EventArgs> TaskbarCreated;
 
+        event EventHandler<EventArgs> WorkAreaChanged;
+
         bool IsSettingDisplays { get; set; }
 
         List<AppBarScreen> ScreenState { get; set; }
