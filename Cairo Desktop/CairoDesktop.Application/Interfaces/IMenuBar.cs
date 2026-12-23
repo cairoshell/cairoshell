@@ -5,6 +5,8 @@ namespace CairoDesktop.Application.Interfaces
 {
     public interface IMenuBar
     {
+        event EventHandler PositionChanged;
+
         IntPtr GetHandle();
         
         bool GetIsPrimaryDisplay();
