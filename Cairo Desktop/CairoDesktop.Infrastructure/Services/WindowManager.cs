@@ -124,14 +124,15 @@ namespace CairoDesktop.Infrastructure.Services
         private bool HaveDisplaysChanged()
         {
             ResetScreenCache();
+            var newScreens = AppBarScreen.FromAllScreens();
 
-            if (ScreenState.Count == Screen.AllScreens.Length)
+            if (ScreenState.Count == newScreens.Count)
             {
                 bool same = true;
-                for (int i = 0; i < Screen.AllScreens.Length; i++)
+                for (int i = 0; i < newScreens.Count; i++)
                 {
-                    Screen current = Screen.AllScreens[i];
-                    if (!(ScreenState[i].Bounds == current.Bounds && ScreenState[i].DeviceName == current.DeviceName && ScreenState[i].Primary == current.Primary))
+                    AppBarScreen current = newScreens[i];
+                    if (!(ScreenState[i].Bounds == current.Bounds && ScreenState[i].DeviceName == current.DeviceName && ScreenState[i].Primary == current.Primary && ScreenState[i].HMonitor == current.HMonitor))
                     {
                         same = false;
                         break;
