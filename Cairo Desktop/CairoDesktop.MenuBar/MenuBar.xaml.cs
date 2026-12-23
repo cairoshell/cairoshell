@@ -434,6 +434,7 @@ namespace CairoDesktop.MenuBar
         private void Window_LocationChanged(object sender, EventArgs e)
         {
             setShadowPosition();
+            PositionChanged?.Invoke(sender, e);
         }
 
         protected override void CustomClosing()
@@ -563,8 +564,10 @@ namespace CairoDesktop.MenuBar
         }
 
         #endregion
-        
-        #region IMenuExtraHost
+
+        #region IMenuBar
+        public event EventHandler PositionChanged;
+
         public IntPtr GetHandle()
         {
             return Handle;
@@ -587,9 +590,7 @@ namespace CairoDesktop.MenuBar
                 Top = Top
             };
         }
-        #endregion
 
-        #region IMenuBar
         void IMenuBar.PeekDuringAutoHide(int msToPeek)
         {
             PeekDuringAutoHide(msToPeek);

@@ -36,6 +36,8 @@ namespace CairoDesktop.MenuBarExtensions
             ((INotifyCollectionChanged)PinnedItems.Items).CollectionChanged += PinnedItems_CollectionChanged;
             ((INotifyCollectionChanged)UnpinnedItems.Items).CollectionChanged += UnpinnedItems_CollectionChanged;
 
+            Host.PositionChanged += Host_PositionChanged;
+
             if (_settings.SysTrayAlwaysExpanded)
             {
                 PromotedItems.Visibility = Visibility.Collapsed;
@@ -45,6 +47,19 @@ namespace CairoDesktop.MenuBarExtensions
             if (_settings.EnableSysTray && _notificationArea.Handle == IntPtr.Zero)
             {
                 _notificationArea.Initialize();
+            }
+
+            if (Host.GetIsPrimaryDisplay())
+            {
+                SetTrayHostSizeData();
+            }
+        }
+
+        private void Host_PositionChanged(object sender, EventArgs e)
+        {
+            if (Host.GetIsPrimaryDisplay())
+            {
+                SetTrayHostSizeData();
             }
         }
 
