@@ -1,0 +1,25 @@
+<UserControl x:Class="CairoDesktop.ExtensionManager.ExtensionPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True"
+             Margin="0,15,0,0">
+    <ScrollViewer MaxHeight="200"
+                  Focusable="False"
+                  VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="PackageList"
+                      Focusable="False">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <CheckBox IsChecked="{Binding IsSelected}"
+                              Margin="0,4"
+                              VerticalContentAlignment="Center">
+                        <TextBlock Text="{Binding Package.Name}"
+                                   FontFamily="{DynamicResource DialogFontFamily}"
+                                   FontSize="{DynamicResource LargeFontSize}"
+                                   Foreground="{DynamicResource DialogWindowForeground}" />
+                    </CheckBox>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</UserControl>

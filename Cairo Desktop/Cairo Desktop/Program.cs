@@ -22,6 +22,9 @@ using CairoDesktop.AppGrabber.Commands;
 using CairoDesktop.MenuBar.Commands;
 using CairoDesktop.MenuBarExtensions.Commands;
 using CairoDesktop.MenuBarExtensions.Services;
+using CairoDesktop.ExtensionManager.Commands;
+using CairoDesktop.ExtensionManager.Packaging;
+using CairoDesktop.ExtensionManager.Services;
 
 namespace CairoDesktop
 {
@@ -71,6 +74,11 @@ namespace CairoDesktop
 
                     services.AddSingleton<IThemeService, CairoApplicationThemeService>();
 
+                    services.AddSingleton<IReleaseSource, GitHubReleaseSource>();
+                    services.AddSingleton<ExtensionInstaller>();
+                    services.AddSingleton<ExtensionUpdateService>();
+                    services.AddHostedService(provider => provider.GetRequiredService<ExtensionUpdateService>());
+
                     services.AddSingleton<IDesktopManager, DesktopManager>();
                     services.AddSingleton<IWindowService, MenuBarWindowService>();
                     services.AddSingleton<IWindowService, TaskbarWindowService>();
@@ -102,6 +110,7 @@ namespace CairoDesktop
                     services.AddSingleton<ICairoCommand, OpenAppGrabberCommand>();
                     services.AddSingleton<ICairoCommand, OpenCairoSettingsCommand>();
                     services.AddSingleton<ICairoCommand, OpenControlPanelCommand>();
+                    services.AddSingleton<ICairoCommand, OpenExtensionManagerCommand>();
                     services.AddSingleton<ICairoCommand, OpenWindowsSettingsCommand>();
                     services.AddSingleton<ICairoCommand, RestartCommand>();
                     services.AddSingleton<ICairoCommand, ShowFilePropertiesCommand>();

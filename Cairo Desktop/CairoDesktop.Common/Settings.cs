@@ -597,6 +597,13 @@ namespace CairoDesktop.Common
             set => Set(ref _forceSoftwareRendering, value);
         }
 
+        private bool _checkForExtensionUpdates = true;
+        public bool CheckForExtensionUpdates
+        {
+            get => _checkForExtensionUpdates;
+            set => Set(ref _checkForExtensionUpdates, value);
+        }
+
         private int _autoHideShowDelayMs = 250;
         public int AutoHideShowDelayMs
         {

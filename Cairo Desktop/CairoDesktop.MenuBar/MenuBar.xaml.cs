@@ -148,6 +148,7 @@ namespace CairoDesktop.MenuBar
                 "",
                 "OpenAppGrabber",
                 "OpenCairoSettings",
+                "OpenExtensionManager",
                 "OpenControlPanel",
                 "OpenWindowsSettings",
                 "",
