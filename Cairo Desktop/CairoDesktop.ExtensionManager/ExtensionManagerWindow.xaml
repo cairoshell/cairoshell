@@ -1,0 +1,184 @@
+<Window x:Class="CairoDesktop.ExtensionManager.ExtensionManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l10n="clr-namespace:CairoDesktop.Common.Localization;assembly=CairoDesktop.Common"
+        Title="{x:Static l10n:DisplayString.sExtensionManager}"
+        Width="640"
+        Height="480"
+        MinWidth="520"
+        MinHeight="400"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True"
+        Background="{DynamicResource DialogWindowBackground}"
+        Foreground="{DynamicResource DialogWindowForeground}"
+        FontFamily="{DynamicResource DialogFontFamily}"
+        FontSize="{DynamicResource LargeFontSize}"
+        SourceInitialized="Window_SourceInitialized"
+        Closed="Window_Closed">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <Style x:Key="ExtensionManagerButton"
+               TargetType="{x:Type Button}"
+               BasedOn="{StaticResource CairoButtonStyle}">
+            <Setter Property="MinWidth"
+                    Value="0" />
+            <Setter Property="Margin"
+                    Value="8,0,0,0" />
+        </Style>
+        <Style x:Key="SecondaryText"
+               TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground"
+                    Value="{DynamicResource DialogMessageForeground}" />
+            <Setter Property="FontSize"
+                    Value="{DynamicResource MediumFontSize}" />
+            <Setter Property="TextTrimming"
+                    Value="CharacterEllipsis" />
+        </Style>
+        <DataTemplate x:Key="ExtensionTemplate">
+            <Border BorderBrush="{DynamicResource DialogButtonNormalBorder}"
+                    BorderThickness="0,0,0,1"
+                    Padding="0,10">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right"
+                                Orientation="Horizontal">
+                        <TextBlock Text="{Binding Status}"
+                                   ToolTip="{Binding StatusTooltip}"
+                                   Style="{StaticResource SecondaryText}"
+                                   Margin="8,0,0,0"
+                                   VerticalAlignment="Center" />
+                        <Button Content="{Binding UpdateLabel}"
+                                AutomationProperties.Name="{Binding UpdateAccessibleName}"
+                                Visibility="{Binding HasUpdate, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                IsEnabled="{Binding IsIdle, RelativeSource={RelativeSource AncestorType=Window}}"
+                                Style="{StaticResource ExtensionManagerButton}"
+                                Click="UpdateButton_Click" />
+                        <Button Content="{x:Static l10n:DisplayString.sExtensionManager_Remove}"
+                                AutomationProperties.Name="{Binding RemoveAccessibleName}"
+                                Visibility="{Binding CanRemove, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                IsEnabled="{Binding IsIdle, RelativeSource={RelativeSource AncestorType=Window}}"
+                                Style="{StaticResource ExtensionManagerButton}"
+                                Click="RemoveButton_Click" />
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}"
+                                   ToolTip="{Binding Name}"
+                                   FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Source}"
+                                   Style="{StaticResource SecondaryText}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+    <Grid Margin="20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="InstallLabel"
+                   Text="{x:Static l10n:DisplayString.sExtensionManager_InstallLabel}"
+                   TextWrapping="Wrap" />
+        <Grid Grid.Row="1"
+              Margin="0,8,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="SourceInput"
+                     AutomationProperties.LabeledBy="{Binding ElementName=InstallLabel}"
+                     VerticalContentAlignment="Center"
+                     Style="{StaticResource CairoMessageInput}" />
+            <Button Grid.Column="1"
+                    Content="{x:Static l10n:DisplayString.sExtensionManager_Install}"
+                    IsDefault="True"
+                    IsEnabled="{Binding IsIdle, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Style="{StaticResource ExtensionManagerButton}"
+                    Click="InstallButton_Click" />
+            <Button Grid.Column="2"
+                    Content="{x:Static l10n:DisplayString.sInterface_Browse}"
+                    IsEnabled="{Binding IsIdle, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Style="{StaticResource ExtensionManagerButton}"
+                    Click="BrowseButton_Click" />
+        </Grid>
+
+        <Border Grid.Row="2"
+                BorderBrush="{DynamicResource DialogButtonNormalBorder}"
+                BorderThickness="0,1,0,0">
+            <Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              Focusable="False">
+                    <ItemsControl x:Name="ExtensionList"
+                                  Focusable="False"
+                                  AutomationProperties.Name="{x:Static l10n:DisplayString.sExtensionManager}"
+                                  ItemTemplate="{StaticResource ExtensionTemplate}">
+                        <ItemsControl.Style>
+                            <Style TargetType="{x:Type ItemsControl}">
+                                <Style.Triggers>
+                                    <!-- Keep the buttons away from the scroll bar -->
+                                    <DataTrigger Binding="{Binding ComputedVerticalScrollBarVisibility, RelativeSource={RelativeSource AncestorType=ScrollViewer}}"
+                                                 Value="Visible">
+                                        <Setter Property="Margin"
+                                                Value="0,0,8,0" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ItemsControl.Style>
+                    </ItemsControl>
+                </ScrollViewer>
+                <TextBlock x:Name="NoExtensionsText"
+                           Text="{x:Static l10n:DisplayString.sExtensionManager_NoExtensions}"
+                           Foreground="{DynamicResource DialogMessageForeground}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <DockPanel Grid.Row="3"
+                   Margin="0,12,0,0"
+                   MinHeight="30">
+            <Button x:Name="RestartButton"
+                    DockPanel.Dock="Right"
+                    Content="{x:Static l10n:DisplayString.sSettings_RestartCairo}"
+                    IsEnabled="{Binding IsIdle, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Style="{StaticResource ExtensionManagerButton}"
+                    Click="RestartButton_Click" />
+            <TextBlock x:Name="StatusText"
+                       AutomationProperties.LiveSetting="Polite"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center" />
+        </DockPanel>
+
+        <Grid Grid.Row="4"
+              Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <CheckBox x:Name="CheckAutomaticallyCheckBox"
+                      IsChecked="{Binding CheckForExtensionUpdates}"
+                      VerticalAlignment="Center"
+                      VerticalContentAlignment="Center">
+                <TextBlock Text="{x:Static l10n:DisplayString.sExtensionManager_CheckAutomatically}"
+                           Foreground="{DynamicResource DialogWindowForeground}"
+                           TextWrapping="Wrap" />
+            </CheckBox>
+            <Button Grid.Column="1"
+                    Content="{x:Static l10n:DisplayString.sExtensionManager_OpenFolder}"
+                    Style="{StaticResource ExtensionManagerButton}"
+                    Click="OpenFolderButton_Click" />
+            <Button Grid.Column="2"
+                    Content="{x:Static l10n:DisplayString.sExtensionManager_CheckForUpdates}"
+                    IsEnabled="{Binding IsIdle, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Style="{StaticResource ExtensionManagerButton}"
+                    Click="CheckForUpdatesButton_Click" />
+        </Grid>
+    </Grid>
+</Window>

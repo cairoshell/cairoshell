@@ -750,5 +750,93 @@ namespace CairoDesktop.Common.Localization
         public static string sCommand_ToggleCalendar => getString();
 
         public static string sCommand_ToggleSearch => getString();
+
+        public static string sExtensionManager => getString();
+
+        public static string sExtensionManager_UpdatesAvailable => getString();
+
+        public static string sExtensionManager_InstallLabel => getString();
+
+        public static string sExtensionManager_Install => getString();
+
+        public static string sExtensionManager_Update => getString();
+
+        public static string sExtensionManager_Remove => getString();
+
+        public static string sExtensionManager_CheckForUpdates => getString();
+
+        public static string sExtensionManager_CheckAutomatically => getString();
+
+        public static string sExtensionManager_OpenFolder => getString();
+
+        public static string sExtensionManager_NoExtensions => getString();
+
+        public static string sExtensionManager_FileType => getString();
+
+        public static string sExtensionManager_SourceFile => getString();
+
+        public static string sExtensionManager_SourceManual => getString();
+
+        public static string sExtensionManager_SourceShared => getString();
+
+        public static string sExtensionManager_NotLoaded => getString();
+
+        public static string sExtensionManager_NotLoadedTooltip => getString();
+
+        public static string sExtensionManager_Superseded => getString();
+
+        public static string sExtensionManager_SupersededTooltip => getString();
+
+        public static string sExtensionManager_PendingInstall => getString();
+
+        public static string sExtensionManager_PendingRemoval => getString();
+
+        public static string sExtensionManager_InstallTitle => getString();
+
+        public static string sExtensionManager_InstallMultipleTitle => getString();
+
+        public static string sExtensionManager_InstallWarning => getString();
+
+        public static string sExtensionManager_RemoveTitle => getString();
+
+        public static string sExtensionManager_RemoveMessage => getString();
+
+        public static string sExtensionManager_StatusSearching => getString();
+
+        public static string sExtensionManager_StatusNoneSelected => getString();
+
+        public static string sExtensionManager_StatusInstalling => getString();
+
+        public static string sExtensionManager_StatusInstalled => getString();
+
+        public static string sExtensionManager_StatusRemoved => getString();
+
+        public static string sExtensionManager_StatusChecking => getString();
+
+        public static string sExtensionManager_StatusUpToDate => getString();
+
+        public static string sExtensionManager_StatusUpdatesFound => getString();
+
+        public static string sExtensionManager_ErrorInvalidSource => getString();
+
+        public static string sExtensionManager_ErrorRepositoryNotFound => getString();
+
+        public static string sExtensionManager_ErrorNoRelease => getString();
+
+        public static string sExtensionManager_ErrorNoCompatibleBuild => getString();
+
+        public static string sExtensionManager_ErrorNoExtensionInPackage => getString();
+
+        public static string sExtensionManager_ErrorIncludedWithCairo => getString();
+
+        public static string sExtensionManager_ErrorFileConflict => getString();
+
+        public static string sExtensionManager_ErrorRateLimited => getString();
+
+        public static string sExtensionManager_ErrorNetworkFailure => getString();
+
+        public static string sExtensionManager_ErrorCorruptDownload => getString();
+
+        public static string sExtensionManager_ErrorUnknown => getString();
     }
 }

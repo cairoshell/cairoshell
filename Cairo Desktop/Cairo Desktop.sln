@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.8.12023.21 stable
+VisualStudioVersion = 18.8.12023.21
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Cairo Desktop", "Cairo Desktop\Cairo Desktop.csproj", "{F0383E91-6ADC-4016-9E21-D3DC0FFC55FF}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -37,6 +37,10 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CairoDesktop.MenuBar", "CairoDesktop.MenuBar\CairoDesktop.MenuBar.csproj", "{DCA40DE6-E599-45C4-9849-15FC9B3F5F6C}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CairoDesktop.DynamicDesktop", "CairoDesktop.DynamicDesktop\CairoDesktop.DynamicDesktop.csproj", "{398C71CE-8E39-430C-93D8-F28B67424E3D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CairoDesktop.ExtensionManager", "CairoDesktop.ExtensionManager\CairoDesktop.ExtensionManager.csproj", "{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CairoDesktop.ExtensionManager.Tests", "Tests\CairoDesktop.ExtensionManager.Tests\CairoDesktop.ExtensionManager.Tests.csproj", "{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -192,6 +196,30 @@ Global
 		{398C71CE-8E39-430C-93D8-F28B67424E3D}.Release|x64.Build.0 = Release|x64
 		{398C71CE-8E39-430C-93D8-F28B67424E3D}.Release|x86.ActiveCfg = Release|Any CPU
 		{398C71CE-8E39-430C-93D8-F28B67424E3D}.Release|x86.Build.0 = Release|Any CPU
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Debug|ARM64.Build.0 = Debug|ARM64
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Debug|x64.ActiveCfg = Debug|x64
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Debug|x64.Build.0 = Debug|x64
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Debug|x86.Build.0 = Debug|Any CPU
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Release|ARM64.ActiveCfg = Release|ARM64
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Release|ARM64.Build.0 = Release|ARM64
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Release|x64.ActiveCfg = Release|x64
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Release|x64.Build.0 = Release|x64
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Release|x86.ActiveCfg = Release|Any CPU
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87}.Release|x86.Build.0 = Release|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Debug|x64.Build.0 = Debug|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Debug|x86.Build.0 = Debug|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Release|ARM64.Build.0 = Release|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Release|x64.ActiveCfg = Release|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Release|x64.Build.0 = Release|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Release|x86.ActiveCfg = Release|Any CPU
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -210,6 +238,8 @@ Global
 		{3EDEF3BB-4CC6-4F8D-A594-7B5BF667B24D} = {26E388A8-20C6-46E2-964B-2DF4BB42AD60}
 		{DCA40DE6-E599-45C4-9849-15FC9B3F5F6C} = {26E388A8-20C6-46E2-964B-2DF4BB42AD60}
 		{398C71CE-8E39-430C-93D8-F28B67424E3D} = {26E388A8-20C6-46E2-964B-2DF4BB42AD60}
+		{960ABAE7-6F6D-4F79-88DF-8A6284DCCD87} = {26E388A8-20C6-46E2-964B-2DF4BB42AD60}
+		{7D1E1B7A-3E0D-4C57-9F5B-6A5B1F0D2C93} = {3B76D43E-0699-4F7E-8FC9-20DE83A05543}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {7566EAA4-435C-4795-BB55-54BA364D0419}
